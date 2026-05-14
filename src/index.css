@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-frame-bg: #f7f4ef;
+  --color-frame-bg-dark: #1a1a1a;
+  --color-frame-text: #1c1c1c;
+  --color-frame-muted: #6b6560;
+  --color-frame-accent: #b8860b;
+  --color-frame-accent-light: #d4a820;
+  --color-frame-alert: #5c1a1a;
+  --color-frame-card: #ffffff;
+  --color-frame-border: #e8e4de;
+  --color-frame-success: #2d5a27;
+  --color-frame-warning: #8b6914;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  background: var(--color-frame-bg);
+  color: var(--color-frame-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+/* Dark mode (toggle adds .dark on documentElement) */
+.dark {
+  --color-frame-bg: #141210;
+  --color-frame-text: #f2ede6;
+  --color-frame-muted: #a39e97;
+  --color-frame-card: #1c1a17;
+  --color-frame-border: #2f2b26;
+}
+
+@media print {
+  .dark {
+    --color-frame-bg: #ffffff;
+    --color-frame-text: #000000;
+    --color-frame-muted: #333333;
+    --color-frame-card: #ffffff;
+    --color-frame-border: #cccccc;
+  }
+}
